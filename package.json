@@ -1,0 +1,19 @@
+{
+  "name": "securevault",
+  "version": "1.0.0",
+  "description": "SecureVault - Secure Password Management System (PRG800)",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "db:init": "mysql -u root -p < database/schema.sql"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
